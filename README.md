@@ -1,4 +1,5 @@
-# ECE 5523 Random Signals Project: Dayvon “Mac” McCarrell, Jole Atkinson, Spencer King — Setup and Execution
+# ECE 5523 Random Signals Project — Setup and Execution
+# Team: Dayvon “Mac” McCarrell, Jole Atkinson, Spencer King
 
 ## 1. Download the project files
 

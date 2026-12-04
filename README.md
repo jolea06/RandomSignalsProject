@@ -1,4 +1,4 @@
-# Signal Processing Project — Setup and Execution
+# ECE 5523 Random Signals Project: Dayvon “Mac” McCarrell, Jole Atkinson, Spencer King — Setup and Execution
 
 ## 1. Download the project files
 

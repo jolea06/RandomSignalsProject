@@ -85,7 +85,6 @@ def rayleigh_gain(trials, N, fd_t=FD_T):
     a = J0(2*pi*fd_t)
     h[n] = a*h[n-1] + sqrt(1-a^2)*q[n]
     """
-    from scipy.special import j0
 
     a = j0(2.0 * np.pi * fd_t)
 
@@ -159,7 +158,6 @@ def kalman_awgn(r, noise_var, rho=RHO, return_cov=False):
         return x_hat, P_history
 
     return x_hat
-
 
 def main_kalman_awgn():
     # For covariance plot
@@ -251,11 +249,6 @@ def main_kalman_awgn():
             f"Improvement: {snr_improvement:.2f} dB"
         )
 
-        # # Save the 20 dB signal for the separate comparison figure
-        # if snr_db == 20:
-        #     plot_s = s[0, :]
-        #     plot_s_hat = s_hat[0, :]
-
     # Figure 1: Steady-state MSE versus SNR
     plt.figure(figsize=(8, 5))
 
@@ -292,7 +285,7 @@ def main_kalman_awgn():
     plt.legend()
     plt.tight_layout()
 
-    # Figure 3: Filtered signal versus true signal at 20 dB
+        # Figure 3: Filtered signal versus true signal at 20 dB
     if plot_s is not None:
 
         plot_samples = 300
@@ -316,8 +309,9 @@ def main_kalman_awgn():
             label="Kalman Estimate"
         )
 
+        plt.title("Real Component")
         plt.ylabel("Amplitude")
-        plt.title("True Signal vs. Kalman Estimate (20 dB SNR)")
+        plt.xlabel("Sample")
         plt.legend()
         plt.grid(True)
 
@@ -337,10 +331,15 @@ def main_kalman_awgn():
             label="Kalman Estimate"
         )
 
-        plt.xlabel("Sample")
+        plt.title("Imaginary Component")
         plt.ylabel("Amplitude")
+        plt.xlabel("Sample")
         plt.legend()
         plt.grid(True)
+
+        plt.suptitle(
+            "AWGN Kalman Filter: Signal Recovery at 20 dB"
+        )
 
         plt.tight_layout()
 
@@ -539,7 +538,7 @@ def main_kalman_rayleigh():
 
     # Figure 3: Recovered signal vs. original signal
     if plot_s is not None:
-        samples_to_plot = 6000
+        samples_to_plot = 300
         n = np.arange(samples_to_plot)
 
         plt.figure(figsize=(12, 8))
@@ -588,11 +587,6 @@ def main_kalman_rayleigh():
         plt.grid(True)
 
     plt.show()
-
-
-# ---------------------------------------------------------------------
-# Pilot-Aided Kalman Filter: Rayleigh BPSK Channel
-# ---------------------------------------------------------------------
 
 def kalman_rayleigh_bpsk(
     r,
@@ -932,7 +926,6 @@ def main_ekf_phase():
 
     plt.show()
 
-
 # ---------------------------------------------------------------------
 # Pilot-Aided Extended Kalman Filter: Phase Drift BPSK Channel
 # ---------------------------------------------------------------------
@@ -1058,6 +1051,7 @@ def ekf_phase_bpsk(
         P_prev = P
 
     return theta_hat
+
 
 
 # ---------------------------------------------------------------------
@@ -1323,8 +1317,6 @@ def kalman_audio_colored(
     Returns:
         x_hat or (x_hat, P_history)
     """
-
-    import numpy as np
 
     # ---------------------------------------------------------
     # 1. Prepare input

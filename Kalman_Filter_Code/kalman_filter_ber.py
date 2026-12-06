@@ -52,6 +52,24 @@ def calculate_ber(s, s_hat, data_mask):
 
     return ber, errors
 
+# ============================================================
+# THEORETICAL BER CURVES
+# ============================================================
+
+def ber_bpsk_awgn_theoretical(ebn0_db):
+
+    gamma = 10 ** (ebn0_db / 10.0)
+
+    return 0.5 * erfc(np.sqrt(gamma))
+
+
+def ber_bpsk_rayleigh_theoretical(ebn0_db):
+
+    gamma = 10 ** (ebn0_db / 10.0)
+
+    return 0.5 * (
+        1 - np.sqrt(gamma / (1 + gamma))
+    )
 
 # ============================================================
 # CONSTELLATION PLOTS
@@ -125,7 +143,6 @@ def plot_constellations():
 
     plt.tight_layout()
 
-
 # ============================================================
 # BER EXPERIMENT FOR AWGN, RAYLEIGH, AND PHASE DRIFT CHANNELS
 # ============================================================
@@ -134,6 +151,7 @@ def main_ber_awgn():
 
     raw_ber_results = []
     kalman_ber_results = []
+    theoretical_ber_results = []
 
     # Define pilot locations
     pilot_mask = (
@@ -184,9 +202,15 @@ def main_ber_awgn():
             s, s_hat, data_mask
         )
 
+        # Theoretical BER
+        ber_theoretical = ber_bpsk_awgn_theoretical(
+            ebn0_db
+        )
+
         # Store results
         raw_ber_results.append(ber_raw)
         kalman_ber_results.append(ber_filtered)
+        theoretical_ber_results.append(ber_theoretical)
 
         # Display results
         print(
@@ -202,8 +226,17 @@ def main_ber_awgn():
 
     raw_ber_results = np.asarray(raw_ber_results)
     kalman_ber_results = np.asarray(kalman_ber_results)
+    theoretical_ber_results = np.asarray(theoretical_ber_results)
 
     plt.figure(figsize=(9, 6))
+
+    plt.semilogy(
+        EBN0_DB_LIST,
+        theoretical_ber_results,
+        'k:',
+        linewidth=1.5,
+        label="Theory: coherent BPSK, AWGN"
+    )
 
     plt.semilogy(
         EBN0_DB_LIST,
@@ -233,6 +266,7 @@ def main_ber_rayleigh():
 
     raw_ber_results = []
     kalman_ber_results = []
+    theoretical_ber_results = []
 
     # Define pilot locations
     pilot_mask = (
@@ -302,9 +336,15 @@ def main_ber_rayleigh():
             s, s_hat, data_mask
         )
 
+        # Theoretical BER
+        ber_theoretical = ber_bpsk_rayleigh_theoretical(
+            ebn0_db
+        )
+
         # Store results
         raw_ber_results.append(ber_raw)
         kalman_ber_results.append(ber_filtered)
+        theoretical_ber_results.append(ber_theoretical)
 
         # Display results
         print(
@@ -320,8 +360,17 @@ def main_ber_rayleigh():
 
     raw_ber_results = np.asarray(raw_ber_results)
     kalman_ber_results = np.asarray(kalman_ber_results)
+    theoretical_ber_results = np.asarray(theoretical_ber_results)
 
     plt.figure(figsize=(9, 6))
+
+    plt.semilogy(
+        EBN0_DB_LIST,
+        theoretical_ber_results,
+        'k:',
+        linewidth=1.5,
+        label="Theory: coherent BPSK, Rayleigh"
+    )
 
     plt.semilogy(
         EBN0_DB_LIST,
@@ -351,6 +400,7 @@ def main_ber_phase():
 
     raw_ber_results = []
     kalman_ber_results = []
+    theoretical_ber_results = []
 
     # Define pilot locations
     pilot_mask = (
@@ -413,9 +463,15 @@ def main_ber_phase():
             s, s_hat, data_mask
         )
 
+        # Theoretical BER
+        ber_theoretical = ber_bpsk_awgn_theoretical(
+            ebn0_db
+        )
+
         # Store results
         raw_ber_results.append(ber_raw)
         kalman_ber_results.append(ber_filtered)
+        theoretical_ber_results.append(ber_theoretical)
 
         # Display results
         print(
@@ -430,12 +486,18 @@ def main_ber_phase():
     # --------------------------------------------------------
 
     raw_ber_results = np.asarray(raw_ber_results)
-
-    kalman_ber_results = np.asarray(
-        kalman_ber_results
-    )
+    kalman_ber_results = np.asarray(kalman_ber_results)
+    theoretical_ber_results = np.asarray(theoretical_ber_results)
 
     plt.figure(figsize=(9, 6))
+
+    plt.semilogy(
+        EBN0_DB_LIST,
+        theoretical_ber_results,
+        'k:',
+        linewidth=1.5,
+        label="Theory: coherent BPSK, perfect phase compensation"
+    )
 
     plt.semilogy(
         EBN0_DB_LIST,
@@ -460,7 +522,6 @@ def main_ber_phase():
     plt.grid(True, which="both")
     plt.legend()
     plt.tight_layout()
-
 
 # ============================================================
 # MAIN
